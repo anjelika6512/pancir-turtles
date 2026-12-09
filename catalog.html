@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Виды черепах – Панцирь</title>
+
+  <style>
+    /* ============================================================
+       СТИЛИ (CSS)
+       ============================================================ */
+
+    :root {
+      --btn-gradient: linear-gradient(135deg, #8E72B8 0%, #7A9DC4 50%, #C4A88E 100%);
+      --btn-gradient-hover: linear-gradient(135deg, #9E82C8 0%, #8AAAD0 50%, #D0B59E 100%);
+      --primary: #8E72B8;
+      --primary-dark: #7050A0;
+      --text: #1A1A1A;
+      --text-soft: #4A4A4A;
+      --bg-page: #F2EFF6;
+      --white: #FFFFFF;
+      --border: #E0D8E8;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-5: 48px;
+      --space-6: 64px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text);
+      background-color: var(--bg-page);
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { text-decoration: none; color: inherit; }
+    button, input, select { font: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 40px;
+    }
+
+    /* --- Header --- */
+    .header {
+      background-color: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      padding-block: var(--space-2);
+    }
+    .logo { font-size: 24px; font-weight: 800; color: var(--primary); }
+    .logo span { color: var(--primary); }
+    .nav { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
+    .nav__link { font-size: 16px; color: var(--text-soft); transition: color 0.2s; }
+    .nav__link:hover { color: var(--primary); }
+
+    /* --- Кнопки --- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      border: 1.5px solid transparent;
+    }
+    .btn--primary { background: var(--btn-gradient); color: var(--white); }
+    .btn--primary:hover { background: var(--btn-gradient-hover); }
+    .btn--outline {
+      background-color: transparent;
+      color: var(--text);
+      border-color: var(--primary);
+    }
+    .btn--outline:hover { background-color: var(--primary); color: var(--white); }
+
+    /* --- Общие секции --- */
+    .section__title {
+      font-size: clamp(24px, 3vw, 40px);
+      font-weight: 800;
+      margin-bottom: var(--space-4);
+      color: var(--primary);
+    }
+    .catalog { padding-block: var(--space-6); }
+    .catalog__subtitle {
+      font-size: 18px;
+      color: var(--text-soft);
+      margin-bottom: var(--space-4);
+    }
+
+    /* --- Фильтры --- */
+    .catalog__filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .filter {
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background-color: var(--white);
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter:hover, .filter--active {
+      background-color: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    /* --- Сетка (CSS Grid) --- */
+    .catalog__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 24px;
+    }
+
+    /* --- Карточки --- */
+    .card {
+      background-color: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card__img { height: 180px; overflow: hidden; }
+    .card__img img { width: 100%; height: 100%; object-fit: cover; }
+    .card__body {
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      flex: 1 1 auto;
+    }
+    .card__title { font-size: 18px; font-weight: 700; color: var(--primary); }
+    .card__meta { font-size: 14px; color: var(--text-soft); }
+    .card__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background-color: #F2EFF6;
+      color: var(--text);
+    }
+    .tag--extinct { background-color: #333; color: var(--white); }
+
+    /* --- Footer (Grid без @media) --- */
+    .footer {
+      background-color: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      padding-block: var(--space-5);
+      margin-top: var(--space-6);
+    }
+    .footer__inner {
+      display: grid;
+      /* Автоматически перестраивается: 3 колонки на широком, 1 на узком */
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: var(--space-4);
+      align-items: start;
+    }
+    .footer__copy { margin-top: var(--space-2); font-size: 14px; color: var(--text-soft); }
+    .footer__nav, .footer__social { display: flex; flex-direction: column; gap: var(--space-2); }
+    .footer__link { font-size: 15px; color: var(--text-soft); transition: color 0.2s; }
+    .footer__link:hover { color: var(--primary); }
+
+    /* --- МОДАЛЬНОЕ ОКНО --- */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal--open { display: flex; }
+    .modal__overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+    }
+    .modal__content {
+      position: relative;
+      background-color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      width: 90%;
+      max-width: 400px;
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    }
+    .modal__title { font-size: 22px; font-weight: 800; color: var(--text); }
+    .modal__group { display: flex; flex-direction: column; gap: 8px; }
+    .modal__group label { font-size: 14px; color: var(--text-soft); font-weight: 600; }
+    .modal__group select {
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      color: var(--text);
+      background-color: var(--white);
+      outline: none;
+    }
+    .modal__group select:focus { border-color: var(--primary); }
+    .modal__btn { width: 100%; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Панцирь<span>.</span></a>
+      <nav class="nav">
+        <a href="catalog.html" class="nav__link">Виды</a>
+        <a href="map.html" class="nav__link">Карта</a>
+        <a href="collection.html" class="nav__link">Моя коллекция</a>
+        <a href="about.html" class="nav__link">О проекте</a>
+      </nav>
+      <a href="catalog.html" class="btn btn--primary">Найти черепаху</a>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <section class="catalog">
+      <div class="container">
+        <h1 class="section__title">Все виды черепах</h1>
+        <p class="catalog__subtitle">Современные и вымершие виды. Фильтруйте по среде, региону и статусу.</p>
+
+        <!-- Фильтры -->
+        <div class="catalog__filters" id="filters">
+          <button class="filter filter--active" data-filter="all">Все</button>
+          <button class="filter" data-filter="sea">Море</button>
+          <button class="filter" data-filter="land">Суша</button>
+          <button class="filter" data-filter="fresh">Пресные воды</button>
+          <button class="filter" data-filter="extinct">Вымершие</button>
+          <button class="filter" data-filter="endangered">Под угрозой</button>
+          <button class="filter" id="openModalBtn">Настроить</button>
+        </div>
+
+        <!-- СЕТКА КАРТОЧЕК -->
+        <div class="catalog__grid" id="catalogGrid">
+          
+          <!-- 1: Зелёная -->
+          <article class="card" data-type="sea endangered">
+            <div class="card__img"><img src="1.jpg" alt="Зелёная черепаха"></div>
+            <div class="card__body">
+              <h3 class="card__title">Зелёная черепаха</h3>
+              <p class="card__meta">Море · Тропики · до 1,5 м</p>
+              <div class="card__tags">
+                <span class="tag">Море</span>
+                <span class="tag">Под угрозой</span>
+              </div>
+              <a href="turtle.html?id=green" class="btn btn--outline">Подробнее</a>
+            </div>
+          </article>
+
+          <!-- 2: Кожистая -->
+          <article class="card" data-type="sea endangered">
+            <div class="card__img"><img src="2.jpg" alt="Кожистая черепаха"></div>
+            <div class="card__body">
+              <h3 class="card__title">Кожистая черепаха</h3>
+              <p class="card__meta">Море · Весь мир · до 2,5 м</p>
+              <div class="card__tags">
+                <span class="tag">Море</span>
+                <span class="tag">Под угрозой</span>
+              </div>
+              <a href="turtle.html?id=leatherback" class="btn btn--outline">Подробнее</a>
+            </div>
+          </article>
+
+          <!-- 3: Слоновая -->
+          <article class="card" data-type="land endangered">
+            <div class="card__img"><img src="3.jpg" alt="Слоновая черепаха"></div>
+            <div class="card__body">
+              <h3 class="card__title">Слоновая черепаха</h3>
+              <p class="card__meta">Суша · Сейшелы · до 1,2 м</p>
+              <div class="card__tags">
+                <span class="tag">Суша</span>
+                <span class="tag">Уязвимый</span>
+              </div>
+              <a href="turtle.html?id=aldabra" class="btn btn--outline">Подробнее</a>
+            </div>
+          </article>
+
+          <!-- 4: Египетская -->
+          <article class="card" data-type="land endangered">
+            <div class="card__img"><img src="4.jpg" alt="Египетская черепаха"></div>
+            <div class="card__body">
+              <h3 class="card__title">Египетская черепаха</h3>
+              <p class="card__meta">Суша · Сев. Африка · до 25 см</p>
+              <div class="card__tags">
+                <span class="tag">Суша</span>
+                <span class="tag">Африка</span>
+              </div>
+              <a href="turtle.html?id=egyptian" class="btn btn--outline">Подробнее</a>
+            </div>
+          </article>
+
+          <!-- 5: Красноухая -->
+          <article class="card" data-type="fresh">
+            <div class="card__img"><img src="5.jpg" alt="Красноухая черепаха"></div>
+            <div class="card__body">
+              <h3 class="card__title">Красноухая черепаха</h3>
+              <p class="card__meta">Пресные воды · Америка · до 30 см</p>
+              <div class="card__tags">
+                <span class="tag">Пресные воды</span>
+                <span class="tag">Америка</span>
+              </div>
+              <a href="turtle.html?id=redear" class="btn btn--outline">Подробнее</a>
+            </div>
+          </article>
+
+          <!-- 6: Болотная -->
+          <article class="card" data-type="fresh">
+            <div class="card__img"><img src="6.jpg" alt="Болотная черепаха"></div>
+            <div class="card__body">
+              <h3 class="card__title">Болотная черепаха</h3>
+              <p class="card__meta">Пресные воды · Европа · до 35 см</p>
+              <div class="card__tags">
+                <span class="tag">Пресные воды</span>
+                <span class="tag">Европа</span>
+              </div>
+              <a href="turtle.html?id=pond" class="btn btn--outline">Подробнее</a>
+            </div>
+          </article>
+
+          <!-- 7: Мата-мата -->
+          <article class="card" data-type="fresh">
+            <div class="card__img"><img src="7.jpg" alt="Мата-мата"></div>
+            <div class="card__body">
+              <h3 class="card__title">Мата-мата</h3>
+              <p class="card__meta">Пресные воды · Амазония · до 45 см</p>
+              <div class="card__tags">
+                <span class="tag">Пресные воды</span>
+                <span class="tag">Америка</span>
+              </div>
+              <a href="turtle.html?id=matamata" class="btn btn--outline">Подробнее</a>
+            </div>
+          </article>
+
+          <!-- 8: Лучистая -->
+          <article class="card" data-type="land endangered">
+            <div class="card__img"><img src="8.jpg" alt="Лучистая черепаха"></div>
+            <div class="card__body">
+              <h3 class="card__title">Лучистая черепаха</h3>
+              <p class="card__meta">Суша · Мадагаскар · до 40 см</p>
+              <div class="card__tags">
+                <span class="tag">Суша</span>
+                <span class="tag">Африка</span>
+              </div>
+              <a href="turtle.html?id=radiated" class="btn btn--outline">Подробнее</a>
+            </div>
+          </article>
+
+          <!-- 9: Odontochelys -->
+          <article class="card" data-type="extinct sea">
+            <div class="card__img"><img src="9.jpg" alt="Odontochelys"></div>
+            <div class="card__body">
+              <h3 class="card__title">Odontochelys semitestacea</h3>
+              <p class="card__meta">Вымерла · Триас · 220 млн лет</p>
+              <div class="card__tags">
+                <span class="tag tag--extinct">Вымерла</span>
+                <span class="tag">Море</span>
+              </div>
+              <a href="turtle.html?id=odontochelys" class="btn btn--outline">Подробнее</a>
+            </div>
+          </article>
+
+          <!-- 10: Archelon -->
+          <article class="card" data-type="extinct sea">
+            <div class="card__img"><img src="10.jpg" alt="Archelon"></div>
+            <div class="card__body">
+              <h3 class="card__title">Archelon ischyros</h3>
+              <p class="card__meta">Вымерла · Мел · 80 млн лет</p>
+              <div class="card__tags">
+                <span class="tag tag--extinct">Вымерла</span>
+                <span class="tag">Море</span>
+              </div>
+              <a href="turtle.html?id=archelon" class="btn btn--outline">Подробнее</a>
+            </div>
+          </article>
+
+          <!-- 11: Meiolania -->
+          <article class="card" data-type="extinct land">
+            <div class="card__img"><img src="11.jpg" alt="Meiolania"></div>
+            <div class="card__body">
+              <h3 class="card__title">Meiolania platyceps</h3>
+              <p class="card__meta">Вымерла · Плейстоцен · Австралия</p>
+              <div class="card__tags">
+                <span class="tag tag--extinct">Вымерла</span>
+                <span class="tag">Суша</span>
+              </div>
+              <a href="turtle.html?id=meiolania" class="btn btn--outline">Подробнее</a>
+            </div>
+          </article>
+
+          <!-- 12: Каймановая -->
+          <article class="card" data-type="fresh">
+            <div class="card__img"><img src="12.jpg" alt="Каймановая черепаха"></div>
+            <div class="card__body">
+              <h3 class="card__title">Каймановая черепаха</h3>
+              <p class="card__meta">Пресные воды · Сев. Америка · до 50 см</p>
+              <div class="card__tags">
+                <span class="tag">Пресные воды</span>
+                <span class="tag">Америка</span>
+              </div>
+              <a href="turtle.html?id=snapper" class="btn btn--outline">Подробнее</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- МОДАЛЬНОЕ ОКНО ФИЛЬТРОВ -->
+  <div class="modal" id="filterModal">
+    <div class="modal__overlay"></div>
+    <div class="modal__content">
+      <h2 class="modal__title">Настроить подбор</h2>
+      <div class="modal__group">
+        <label>Среда обитания</label>
+        <select id="modalHabitat">
+          <option value="all">Любая</option>
+          <option value="sea">Море</option>
+          <option value="land">Суша</option>
+          <option value="fresh">Пресные воды</option>
+        </select>
+      </div>
+      <div class="modal__group">
+        <label>Статус</label>
+        <select id="modalStatus">
+          <option value="all">Любой</option>
+          <option value="endangered">Под угрозой</option>
+          <option value="extinct">Вымершие</option>
+        </select>
+      </div>
+      <button class="btn btn--primary modal__btn" id="applyFilters">Показать виды</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="logo">Панцирь<span>.</span></a>
+        <p class="footer__copy">© 2026 · Энциклопедия черепах</p>
+      </div>
+      <div class="footer__nav">
+        <a href="catalog.html" class="footer__link">Виды</a>
+        <a href="collection.html" class="footer__link">Моя коллекция</a>
+        <a href="about.html" class="footer__link">О проекте</a>
+      </div>
+      <div class="footer__social">
+        <a href="#" class="footer__link">Telegram</a>
+        <a href="#" class="footer__link">Источники</a>
+        <a href="#" class="footer__link">Политика</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- СКРИПТ ФИЛЬТРОВ И МОДАЛКИ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterButtons = document.querySelectorAll('.catalog__filters .filter');
+      const cards = document.querySelectorAll('.catalog__grid .card');
+      const modal = document.getElementById('filterModal');
+      const closeOverlay = modal.querySelector('.modal__overlay');
+      const applyBtn = document.getElementById('applyFilters');
+      const openModalBtn = document.getElementById('openModalBtn');
+
+      // Фильтрация по кнопкам
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          if (button.id === 'openModalBtn') {
+            modal.classList.add('modal--open');
+            return;
+          }
+          filterButtons.forEach(btn => btn.classList.remove('filter--active'));
+          button.classList.add('filter--active');
+          const filterValue = button.getAttribute('data-filter');
+          cards.forEach(card => {
+            if (filterValue === 'all' || card.getAttribute('data-type').includes(filterValue)) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Закрытие модалки
+      closeOverlay.addEventListener('click', () => {
+        modal.classList.remove('modal--open');
+      });
+
+      // Применение фильтров из модалки
+      applyBtn.addEventListener('click', () => {
+        const habitat = document.getElementById('modalHabitat').value;
+        const status = document.getElementById('modalStatus').value;
+
+        cards.forEach(card => {
+          const type = card.getAttribute('data-type');
+          const habitatMatch = (habitat === 'all' || type.includes(habitat));
+          const statusMatch = (status === 'all' || type.includes(status));
+
+          if (habitatMatch && statusMatch) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+        modal.classList.remove('modal--open');
+      });
+    });
+  </script>
+
+</body>
+</html>

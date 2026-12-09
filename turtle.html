@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Зелёная черепаха – Панцирь</title>
+  
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bs-body-bg: #F2EFF6;
+      --bs-body-color: #1A1A1A;
+      --bs-primary: #8E72B8;
+    }
+    body { font-family: "Inter", "Segoe UI", Arial, sans-serif; background-color: #F2EFF6; }
+    
+    .btn-custom {
+      background: linear-gradient(135deg, #8E72B8 0%, #7A9DC4 50%, #C4A88E 100%);
+      color: #FFFFFF; border: none;
+    }
+    .btn-custom:hover { color: #FFFFFF; opacity: 0.9; }
+    .btn-outline-custom { border: 1.5px solid #8E72B8; color: #1A1A1A; background: transparent; }
+    .btn-outline-custom:hover { background-color: #8E72B8; color: #FFFFFF; }
+    .fact-card { background-color: #FFFFFF; border: 1px solid #E0D8E8; border-radius: 12px; height: 100%; }
+    .comment-box { background-color: #FFFFFF; border: 1px solid #E0D8E8; border-radius: 12px; }
+    .tag { background-color: #F2EFF6; color: #4A4A4A; font-size: 12px; padding: 4px 10px; border-radius: 20px; }
+    .footer-custom { background-color: #FFFFFF; border-top: 1px solid #E0D8E8; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html" style="color: #8E72B8; font-size: 24px;">
+        Панцирь<span style="color: #8E72B8;">.</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="catalog.html">Виды</a></li>
+          <li class="nav-item"><a class="nav-link" href="map.html">Карта</a></li>
+          <li class="nav-item"><a class="nav-link" href="collection.html">Моя коллекция</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">О проекте</a></li>
+        </ul>
+        <a href="catalog.html" class="btn btn-custom px-4 py-2">Найти черепаху</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="container py-5">
+    <div class="row g-5 align-items-center mb-5">
+      <div class="col-12 col-md-6">
+        <div class="ratio ratio-4x3 bg-secondary bg-opacity-25 rounded-4 overflow-hidden">
+          <img src="1.jpg" alt="Зелёная черепаха" class="w-100 h-100" style="object-fit: cover;">
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <h1 class="fw-bold mb-3" style="color: #8E72B8; font-size: 36px;">Зелёная черепаха</h1>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="tag">Море</span>
+          <span class="tag">Под угрозой</span>
+          <span class="tag">Тропики</span>
+        </div>
+        <p class="text-secondary mb-4 fs-5">
+          Одна из крупнейших морских черепах. Обитает в тропических и субтропических водах по всему миру. Питается морскими травами и водорослями.
+        </p>
+        <button class="btn btn-custom px-4 py-2" data-bs-toggle="modal" data-bs-target="#collectionModal">
+          В мою коллекцию
+        </button>
+      </div>
+    </div>
+
+    <!-- Факты -->
+    <section class="mb-5">
+      <h2 class="fw-bold mb-4" style="color: #8E72B8; font-size: 28px;">Интересные факты</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <div class="fact-card p-4">
+            <h3 class="h6 fw-bold mb-2">Миграции</h3>
+            <p class="small text-secondary mb-0">Проплывает до 2600 км между местами кормления и гнездования.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="fact-card p-4">
+            <h3 class="h6 fw-bold mb-2">Питание</h3>
+            <p class="small text-secondary mb-0">Взрослые — травоядные, питаются морскими травами.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="fact-card p-4">
+            <h3 class="h6 fw-bold mb-2">Охрана</h3>
+            <p class="small text-secondary mb-0">Статус МСОП: под угрозой исчезновения.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer-custom py-4 mt-5">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-12 col-md-6">
+          <a href="index.html" class="text-decoration-none fw-bold" style="color: #8E72B8; font-size: 20px;">Панцирь.</a>
+          <p class="small text-secondary mt-2 mb-0">© 2026 · Энциклопедия черепах</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="catalog.html" class="text-decoration-none text-secondary">Виды</a></li>
+            <li class="mb-2"><a href="collection.html" class="text-decoration-none text-secondary">Моя коллекция</a></li>
+            <li><a href="about.html" class="text-decoration-none text-secondary">О проекте</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">Telegram</a></li>
+            <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">Источники</a></li>
+            <li><a href="#" class="text-decoration-none text-secondary">Политика</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛКА 1: ФОРМА -->
+  <div class="modal fade" id="collectionModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-3">
+        <div class="modal-header border-0">
+          <h2 class="modal-title fs-4 fw-bold" style="color: #8E72B8;">В мою коллекцию</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label fw-bold small">Заметка</label>
+            <!-- ДОБАВЛЕН ID -->
+            <input type="text" id="noteInput" class="form-control" placeholder="Например: видел в океанариуме">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold small">Статус</label>
+            <!-- ДОБАВЛЕН ID -->
+            <select id="statusSelect" class="form-select">
+              <option>Хочу изучить</option>
+              <option>Изучено</option>
+              <option>Видел вживую</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <!-- ДОБАВЛЕН ID НА КНОПКУ -->
+          <button type="button" class="btn btn-custom w-100" id="saveBtn">
+            Сохранить
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА 2: УСПЕХ -->
+  <div class="modal fade" id="successModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-3">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center pt-0">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width: 80px; height: 80px; background: #8E72B8; color: white; font-size: 40px;">
+            ✓
+          </div>
+          <h2 class="fs-4 fw-bold mb-2">Вид сохранён</h2>
+          <p class="text-secondary mb-4" id="successText">Зелёная черепаха добавлена в коллекцию</p>
+          <a href="collection.html" class="btn btn-custom w-100 mb-2">Перейти в коллекцию</a>
+          <button type="button" class="btn btn-outline-custom w-100" data-bs-dismiss="modal">Остаться здесь</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- ================= СКРИПТ ДЛЯ 8 ЗАДАНИЯ ================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const saveBtn = document.getElementById('saveBtn');
+      
+      if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+          // 1. Получаем данные
+          const note = document.getElementById('noteInput').value;
+          const status = document.getElementById('statusSelect').value;
+          
+          // 2. Формируем объект
+          const turtleData = {
+            species: "Зелёная черепаха",
+            note: note,
+            status: status,
+            date: new Date().toISOString()
+          };
+          
+          // 3. Достаем старую коллекцию из памяти (или пустой массив)
+          let collection = JSON.parse(localStorage.getItem('turtleCollection')) || [];
+          
+          // 4. Добавляем новую запись
+          collection.push(turtleData);
+          
+          // 5. Сохраняем обратно
+          localStorage.setItem('turtleCollection', JSON.stringify(collection));
+          
+          // 6. Меняем текст успеха
+          document.getElementById('successText').textContent = 
+            "Зелёная черепаха добавлена. Заметка: " + (note || 'нет');
+          
+          // 7. Переключаем модалки (закрываем форму, открываем успех)
+          const collectionModal = bootstrap.Modal.getInstance(document.getElementById('collectionModal'));
+          const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+          
+          collectionModal.hide();
+          successModal.show();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
