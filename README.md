@@ -5,6 +5,7 @@
 Ссылки на проект
 - Опубликованный сайт: https://anjelika6512.github.io/pancir-turtles/?utm_source=chatgpt.com
 - Макет в Figma: https://www.figma.com/design/taBkFt9TGcKTr1MiQfHHal/Untitled?node-id=0-1&t=cDRSB4Y7nmU4pLu2-1&utm_source=chatgpt.com
+
 Основные возможности
 - Главная страница с описанием проекта и популярными видами черепах.
 - Каталог черепах с карточками видов.
