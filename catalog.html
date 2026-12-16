@@ -63,7 +63,7 @@
       padding-inline: 40px;
     }
 
-    /* HEADER */
+    /* Шапка сайта */
     .header {
       background-color: rgba(255, 255, 255, 0.7);
       backdrop-filter: blur(12px);
@@ -106,7 +106,7 @@
       color: var(--primary);
     }
 
-    /* КНОПКИ */
+    /* Кнопки */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -140,7 +140,7 @@
       color: var(--white);
     }
 
-    /* ОБЩИЕ СЕКЦИИ */
+    /* Общие секции */
     .section__title {
       font-size: clamp(24px, 3vw, 40px);
       font-weight: 800;
@@ -158,7 +158,7 @@
       margin-bottom: var(--space-4);
     }
 
-    /* ФИЛЬТРЫ */
+    /* Фильтры */
     .catalog__filters {
       display: flex;
       flex-wrap: wrap;
@@ -184,14 +184,14 @@
       border-color: var(--primary);
     }
 
-    /* СЕТКА */
+    /* Сетка карточек */
     .catalog__grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 24px;
     }
 
-    /* КАРТОЧКИ */
+    /* Карточки */
     .card {
       background-color: var(--white);
       border-radius: var(--radius-md);
@@ -255,7 +255,7 @@
       color: var(--white);
     }
 
-    /* FOOTER */
+    /* Подвал */
     .footer {
       background-color: rgba(255, 255, 255, 0.7);
       backdrop-filter: blur(12px);
@@ -293,7 +293,7 @@
       color: var(--primary);
     }
 
-    /* МОДАЛЬНОЕ ОКНО */
+    /* Модальное окно */
     .modal {
       display: none;
       position: fixed;
@@ -369,14 +369,39 @@
       width: 100%;
       margin-top: 8px;
     }
+
+    /* Адаптация для телефонов */
+    @media (max-width: 600px) {
+      .container {
+        padding-inline: 20px;
+      }
+
+      .header__inner {
+        flex-direction: column;
+      }
+
+      .nav {
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .catalog {
+        padding-block: 32px;
+      }
+
+      .modal__content {
+        padding: 24px;
+      }
+    }
   </style>
 </head>
 
 <body>
 
-  <!-- HEADER -->
+  <!-- ШАПКА САЙТА -->
   <header class="header">
     <div class="container header__inner">
+
       <a href="index.html" class="logo">Панцирь<span>.</span></a>
 
       <nav class="nav">
@@ -386,11 +411,14 @@
         <a href="about.html" class="nav__link">О проекте</a>
       </nav>
 
-      <a href="catalog.html" class="btn btn--primary">Найти черепаху</a>
+      <a href="catalog.html" class="btn btn--primary">
+        Найти черепаху
+      </a>
+
     </div>
   </header>
 
-  <!-- MAIN -->
+  <!-- ОСНОВНОЕ СОДЕРЖИМОЕ -->
   <main>
     <section class="catalog">
       <div class="container">
@@ -412,16 +440,16 @@
           <button class="filter" id="openModalBtn">Настроить</button>
         </div>
 
-        <!-- СЕТКА КАРТОЧЕК -->
+        <!-- КАРТОЧКИ ЧЕРЕПАХ -->
         <div class="catalog__grid" id="catalogGrid">
 
-          <!-- 1: Зелёная -->
+          <!-- 1. Зелёная черепаха -->
           <article class="card" data-type="sea endangered">
             <div class="card__img">
-             <img src="/pancir-turtles/img/1.jpg" alt="Зелёная черепаха">
+              <img src="/pancir-turtles/img/1.jpg" alt="Зелёная черепаха">
             </div>
             <div class="card__body">
-              <h2 class="card__title">Зелёная черепаха</h2>
+              <h3 class="card__title">Зелёная черепаха</h3>
               <p class="card__meta">Море · Тропики · до 1,5 м</p>
               <div class="card__tags">
                 <span class="tag">Море</span>
@@ -431,10 +459,10 @@
             </div>
           </article>
 
-          <!-- 2: Кожистая -->
+          <!-- 2. Кожистая черепаха -->
           <article class="card" data-type="sea endangered">
             <div class="card__img">
-              <img src="img/2.jpg" alt="Кожистая черепаха">
+              <img src="/pancir-turtles/img/2.jpg" alt="Кожистая черепаха">
             </div>
             <div class="card__body">
               <h3 class="card__title">Кожистая черепаха</h3>
@@ -447,10 +475,10 @@
             </div>
           </article>
 
-          <!-- 3: Слоновая -->
+          <!-- 3. Слоновая черепаха -->
           <article class="card" data-type="land endangered">
             <div class="card__img">
-              <img src="img/3.jpg" alt="Слоновая черепаха">
+              <img src="/pancir-turtles/img/3.jpg" alt="Слоновая черепаха">
             </div>
             <div class="card__body">
               <h3 class="card__title">Слоновая черепаха</h3>
@@ -463,10 +491,10 @@
             </div>
           </article>
 
-          <!-- 4: Египетская -->
+          <!-- 4. Египетская черепаха -->
           <article class="card" data-type="land endangered">
             <div class="card__img">
-              <img src="img/4.jpg" alt="Египетская черепаха">
+              <img src="/pancir-turtles/img/4.jpg" alt="Египетская черепаха">
             </div>
             <div class="card__body">
               <h3 class="card__title">Египетская черепаха</h3>
@@ -479,10 +507,10 @@
             </div>
           </article>
 
-          <!-- 5: Красноухая -->
+          <!-- 5. Красноухая черепаха -->
           <article class="card" data-type="fresh">
             <div class="card__img">
-              <img src="img/5.jpg" alt="Красноухая черепаха">
+              <img src="/pancir-turtles/img/5.jpg" alt="Красноухая черепаха">
             </div>
             <div class="card__body">
               <h3 class="card__title">Красноухая черепаха</h3>
@@ -495,10 +523,10 @@
             </div>
           </article>
 
-          <!-- 6: Болотная -->
+          <!-- 6. Болотная черепаха -->
           <article class="card" data-type="fresh">
             <div class="card__img">
-              <img src="img/6.jpg" alt="Болотная черепаха">
+              <img src="/pancir-turtles/img/6.jpg" alt="Болотная черепаха">
             </div>
             <div class="card__body">
               <h3 class="card__title">Болотная черепаха</h3>
@@ -511,10 +539,10 @@
             </div>
           </article>
 
-          <!-- 7: Мата-мата -->
+          <!-- 7. Мата-мата -->
           <article class="card" data-type="fresh">
             <div class="card__img">
-              <img src="img/7.jpg" alt="Мата-мата">
+              <img src="/pancir-turtles/img/7.jpg" alt="Мата-мата">
             </div>
             <div class="card__body">
               <h3 class="card__title">Мата-мата</h3>
@@ -527,10 +555,10 @@
             </div>
           </article>
 
-          <!-- 8: Лучистая -->
+          <!-- 8. Лучистая черепаха -->
           <article class="card" data-type="land endangered">
             <div class="card__img">
-              <img src="img/8.jpg" alt="Лучистая черепаха">
+              <img src="/pancir-turtles/img/8.jpg" alt="Лучистая черепаха">
             </div>
             <div class="card__body">
               <h3 class="card__title">Лучистая черепаха</h3>
@@ -543,10 +571,10 @@
             </div>
           </article>
 
-          <!-- 9: Odontochelys -->
+          <!-- 9. Odontochelys -->
           <article class="card" data-type="extinct sea">
             <div class="card__img">
-              <img src="img/9.jpg" alt="Odontochelys">
+              <img src="/pancir-turtles/img/9.jpg" alt="Odontochelys">
             </div>
             <div class="card__body">
               <h3 class="card__title">Odontochelys semitestacea</h3>
@@ -559,10 +587,10 @@
             </div>
           </article>
 
-          <!-- 10: Archelon -->
+          <!-- 10. Archelon -->
           <article class="card" data-type="extinct sea">
             <div class="card__img">
-              <img src="img/10.jpg" alt="Archelon">
+              <img src="/pancir-turtles/img/10.jpg" alt="Archelon">
             </div>
             <div class="card__body">
               <h3 class="card__title">Archelon ischyros</h3>
@@ -575,10 +603,10 @@
             </div>
           </article>
 
-          <!-- 11: Meiolania -->
+          <!-- 11. Meiolania -->
           <article class="card" data-type="extinct land">
             <div class="card__img">
-              <img src="img/11.jpg" alt="Meiolania">
+              <img src="/pancir-turtles/img/11.jpg" alt="Meiolania">
             </div>
             <div class="card__body">
               <h3 class="card__title">Meiolania platyceps</h3>
@@ -591,10 +619,10 @@
             </div>
           </article>
 
-          <!-- 12: Каймановая -->
+          <!-- 12. Каймановая черепаха -->
           <article class="card" data-type="fresh">
             <div class="card__img">
-              <img src="img/12.jpg" alt="Каймановая черепаха">
+              <img src="/pancir-turtles/img/12.jpg" alt="Каймановая черепаха">
             </div>
             <div class="card__body">
               <h3 class="card__title">Каймановая черепаха</h3>
@@ -620,7 +648,7 @@
       <h2 class="modal__title">Настроить подбор</h2>
 
       <div class="modal__group">
-        <label>Среда обитания</label>
+        <label for="modalHabitat">Среда обитания</label>
         <select id="modalHabitat">
           <option value="all">Любая</option>
           <option value="sea">Море</option>
@@ -630,7 +658,7 @@
       </div>
 
       <div class="modal__group">
-        <label>Статус</label>
+        <label for="modalStatus">Статус</label>
         <select id="modalStatus">
           <option value="all">Любой</option>
           <option value="endangered">Под угрозой</option>
@@ -644,7 +672,7 @@
     </div>
   </div>
 
-  <!-- FOOTER -->
+  <!-- ПОДВАЛ САЙТА -->
   <footer class="footer">
     <div class="container footer__inner">
 
@@ -671,37 +699,54 @@
   <!-- СКРИПТ ФИЛЬТРОВ И МОДАЛЬНОГО ОКНА -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const filterButtons = document.querySelectorAll('.catalog__filters .filter');
-      const cards = document.querySelectorAll('.catalog__grid .card');
+
+      const filterButtons = document.querySelectorAll(
+        '.catalog__filters .filter'
+      );
+
+      const cards = document.querySelectorAll(
+        '.catalog__grid .card'
+      );
+
       const modal = document.getElementById('filterModal');
       const closeOverlay = modal.querySelector('.modal__overlay');
       const applyBtn = document.getElementById('applyFilters');
-      const openModalBtn = document.getElementById('openModalBtn');
 
-      // Фильтрация по кнопкам
+      // Открытие и фильтрация каталога
       filterButtons.forEach(button => {
+
         button.addEventListener('click', () => {
+
           if (button.id === 'openModalBtn') {
             modal.classList.add('modal--open');
             return;
           }
 
-          filterButtons.forEach(btn => btn.classList.remove('filter--active'));
+          filterButtons.forEach(btn => {
+            btn.classList.remove('filter--active');
+          });
+
           button.classList.add('filter--active');
 
           const filterValue = button.getAttribute('data-filter');
 
           cards.forEach(card => {
+
+            const cardTypes = card.getAttribute('data-type').split(' ');
+
             if (
               filterValue === 'all' ||
-              card.getAttribute('data-type').includes(filterValue)
+              cardTypes.includes(filterValue)
             ) {
               card.style.display = 'flex';
             } else {
               card.style.display = 'none';
             }
+
           });
+
         });
+
       });
 
       // Закрытие модального окна
@@ -709,13 +754,15 @@
         modal.classList.remove('modal--open');
       });
 
-      // Применение фильтров из модального окна
+      // Применение дополнительных фильтров
       applyBtn.addEventListener('click', () => {
+
         const habitat = document.getElementById('modalHabitat').value;
         const status = document.getElementById('modalStatus').value;
 
         cards.forEach(card => {
-          const type = card.getAttribute('data-type');
+
+          const type = card.getAttribute('data-type').split(' ');
 
           const habitatMatch =
             habitat === 'all' || type.includes(habitat);
@@ -728,10 +775,20 @@
           } else {
             card.style.display = 'none';
           }
+
         });
 
         modal.classList.remove('modal--open');
+
       });
+
+      // Закрытие окна клавишей Escape
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          modal.classList.remove('modal--open');
+        }
+      });
+
     });
   </script>
 
